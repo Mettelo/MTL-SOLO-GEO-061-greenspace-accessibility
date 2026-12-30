@@ -7,7 +7,7 @@ Local authority parks and public health planning officer is the simulated commis
 Which three neighbourhoods should be reviewed for potential green space access gaps?
 
 ## Scope and assumptions
-One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed. Data represent their documented release and coverage; verify actual schema and values. Timebox 7–10 days, one participant, no paid service.
+One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated pedestrian-compatible access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed. Data represent their documented release and coverage; verify actual schema and values. Timebox 7–10 days, one participant, no paid service.
 
 ## Questions
 1. How many eligible neighbourhood centroids are within 500 m of a mapped public park entrance?

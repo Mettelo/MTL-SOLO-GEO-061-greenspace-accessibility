@@ -8,7 +8,7 @@ Some neighbourhoods may be far from a recorded entrance to a public park, but th
 Stakeholder: Local authority parks and public health planning officer. Decision: Which three neighbourhoods should be reviewed for potential green space access gaps?
 
 ## Scope
-One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed.
+One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated pedestrian-compatible access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed.
 
 ## Required questions
 1. How many eligible neighbourhood centroids are within 500 m of a mapped public park entrance?
@@ -31,7 +31,7 @@ One English local authority (e.g. Doncaster), 2021 LSOA population-weighted cent
    - Rights: OGL; credit ONS and OS Crown copyright/database right year.
 
 ## Output contract
-outputs/accessibility_scorecard.csv: lsoa_code, nearest_site_id, distance_m, valid_distance, within_400m, within_500m, within_800m, exclusion_reason. outputs/accessibility.gpkg and outputs/accessibility_map.png; retain CRS and legend.
+outputs/accessibility_scorecard.csv: lsoa_code, nearest_site_id, nearest_access_id, distance_m, valid_distance, within_400m, within_500m, within_800m, exclusion_reason. outputs/accessibility.gpkg and outputs/accessibility_map.png; retain CRS and legend.
 
 ## Acceptance and handover
 - **D1 — Discovery and governance:** config/scope.md and data/metadata/SOURCE_MANIFEST.md

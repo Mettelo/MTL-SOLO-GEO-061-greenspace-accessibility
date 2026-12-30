@@ -17,11 +17,35 @@ Read [README](../README.md), [business case](BUSINESS_CONTEXT.md) and [brief](PR
 
 Open actual files, compare headers to publisher notes, record grain/units and observed row counts in [source manifest](../data/metadata/SOURCE_MANIFEST.md). **Checkpoint:** Open three layers in QGIS; confirm point/polygon geometry and the authority selection on the map.
 
+### Direct access and exact file selection
+
+- **[OS Greenspace download (GeoPackage)](https://osdatahub.os.uk/downloads/open/OpenGreenspace)** — Select a vector GeoPackage, not vector tiles. Download/extract both site and access layers; OS product download is interactive.
+- **[ONS centroid catalogue](https://www.data.gov.uk/dataset/e3e903a6-1864-4083-8837-017b6bdf8cc5/lower-layer-super-output-areas-december-2021-ew-population-weighted-centroids1)** — Select GeoPackage under Data links. If the catalogue fails, search the ONS portal for exact title Lower layer Super Output Areas (December 2021) EW Population Weighted Centroids.
+- **[ONS LAD 2025 GeoPackage](https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/54b2a8f849f743aea669488cab415c8f/geoPackage?layers=0)** — Publisher-listed direct download; use the LAD catalogue if it does not resolve.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
+## Practical tool instructions
+
+### Recommended starting choice
+Default: City of Doncaster; LAD code E08000017 (confirm in downloaded boundary). You can choose another English LAD but do not expand to national analysis.
+
+### First five practical steps
+1. Install [QGIS LTR](https://qgis.org/download/) and open QGIS > Layer > Add Layer > Add Vector Layer. Add the OS GeoPackage layers `greenspace_site` and `access_point`, the ONS centroid layer and LAD boundary. Open each attribute table. Save your QGIS project into `analysis/greenspace_access.qgz`.
+2. Create a local working layer for the chosen LAD (Select by expression on observed LAD name/code, export selected features into a GeoPackage). Reproject each analytical vector with Processing Toolbox > Reproject layer to EPSG:27700; setting just the project display CRS does not reproject stored data. Extract centroids by location (within selected LAD); reconcile count.
+3. Use Select by Expression in `greenspace_site` for function Public Park Or Garden (case/spelling as observed); join eligible site `id` to `access_point.ref_to_greenspace_site` using Join attributes by field value. Keep access_type Pedestrian or Motor Vehicle and Pedestrian; exclude motor-vehicle-only. OS identifiers are release-specific, so both layers must come from the same download. [Official field mapping](https://docs.os.uk/os-downloads/products/land-and-terrain-portfolio/os-open-greenspace/os-open-greenspace-technical-specification/geopackage-overview).
+4. Use Buffer (2,000 m) on the LAD and Extract by Location for candidate entrance points. Use Join attributes by nearest on centroids and eligible points (k=1). Check any distance above 2,000 m or with no result against a wider search; ties choose smallest access ID, log tie. Preserve both nearest access and site IDs. Do not substitute polygon centroids for unknown entrances.
+5. Create distance band field (≤400, 401–500, 501–800, >800 or unknown, using precise cutoff not integer rounding), export scorecard and GeoPackage, style graduated/category symbols and Layout Manager print layout. Use QGIS measure tool on five pairs in metres. Include scale bar, legend, title, source date and 'straight-line distance' note.
+
+**Stop-and-check:** One centroid is inside the selected LAD; one pedestrian-compatible entrance has a verified site ID; test distance is numeric metres (not degrees).
+
+[Dedicated walkthrough](PRACTICAL_WALKTHROUGH.md).
+
 ## Day 1–2 — Discovery
 
 Profile the layers and CRS; select one authority and centroids within it. Filter OS site functions to public parks/gardens and match access points to the eligible sites using documented association rather than inventing IDs.
 
-Write scope and decision in `docs/01-discovery/requirements.md`. Freeze One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed. Before building, record actual source keys and field map, exclusions and KPI definitions. Required questions:
+Write scope and decision in `docs/01-discovery/requirements.md`. Freeze One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated pedestrian-compatible access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed. Before building, record actual source keys and field map, exclusions and KPI definitions. Required questions:
 
 1. How many eligible neighbourhood centroids are within 500 m of a mapped public park entrance?
 2. Which three have the largest verified straight-line distances?
@@ -33,7 +57,7 @@ Reproject all layers to British National Grid (EPSG:27700); include eligible acc
 
 Compute nearest straight-line entrance distance in metres per centroid; optionally flag within 500 m using buffers or distance threshold. Treat unlocated entrances as unknown; if search extent is capped label the lower bound or extend search.
 
-Save each transformation or GUI processing step in a rerunnable file/process. Make a tiny sample work before full scope; record actual defects and decisions. Core output contract: outputs/accessibility_scorecard.csv: lsoa_code, nearest_site_id, distance_m, valid_distance, within_400m, within_500m, within_800m, exclusion_reason. outputs/accessibility.gpkg and outputs/accessibility_map.png; retain CRS and legend.
+Save each transformation or GUI processing step in a rerunnable file/process. Make a tiny sample work before full scope; record actual defects and decisions. Core output contract: outputs/accessibility_scorecard.csv: lsoa_code, nearest_site_id, nearest_access_id, distance_m, valid_distance, within_400m, within_500m, within_800m, exclusion_reason. outputs/accessibility.gpkg and outputs/accessibility_map.png; retain CRS and legend.
 
 ## Days 5–8 — Validate
 

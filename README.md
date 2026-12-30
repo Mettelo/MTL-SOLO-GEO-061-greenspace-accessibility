@@ -21,9 +21,17 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 3. **[ONS local authority boundary](https://www.data.gov.uk/dataset/e2f256dc-9313-487b-8190-46b0da8c2798/local-authority-districts-december-2025-boundaries-uk-bgc)** — Download boundary vector data and select one authority by official code. ONS geography licensing https://www.ons.gov.uk/methodology/geography/licences.
    - Rights: OGL; credit ONS and OS Crown copyright/database right year.
 
+### Direct access and exact file selection
+
+- **[OS Greenspace download (GeoPackage)](https://osdatahub.os.uk/downloads/open/OpenGreenspace)** — Select a vector GeoPackage, not vector tiles. Download/extract both site and access layers; OS product download is interactive.
+- **[ONS centroid catalogue](https://www.data.gov.uk/dataset/e3e903a6-1864-4083-8837-017b6bdf8cc5/lower-layer-super-output-areas-december-2021-ew-population-weighted-centroids1)** — Select GeoPackage under Data links. If the catalogue fails, search the ONS portal for exact title Lower layer Super Output Areas (December 2021) EW Population Weighted Centroids.
+- **[ONS LAD 2025 GeoPackage](https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/54b2a8f849f743aea669488cab415c8f/geoPackage?layers=0)** — Publisher-listed direct download; use the LAD catalogue if it does not resolve.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
 **What to look for:** LSOA21 code, point geometry, LAD code/name, park site ID and function, access point geometry and site association (verify actual attribute names in product schema).
 
-**Scope:** One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed.
+**Scope:** One English local authority (e.g. Doncaster), 2021 LSOA population-weighted centroids within it; use public park/garden sites and associated pedestrian-compatible access points, including points outside the authority within 2 km of its boundary, with a documented fallback to a wider search if needed.
 
 **First checkpoint:** Open three layers in QGIS; confirm point/polygon geometry and the authority selection on the map.
 
@@ -42,6 +50,10 @@ Keep original files locally, document exact acquisition details and confirm righ
 3. **Build and analyse:** Compute nearest straight-line entrance distance in metres per centroid; optionally flag within 500 m using buffers or distance threshold. Treat unlocated entrances as unknown; if search extent is capped label the lower bound or extend search.
 4. **Evaluate and validate:** Make a map of distance bands, eligible entrances and high-distance centroids. Rank 3 areas; inspect five distances independently and test 400/800 m sensitivity.
 5. **Recommend and hand over:** Recommend outreach/site validation; centroid distance is not walking distance, individual access, accessibility quality or population coverage.
+
+**Recommended path:** Default: City of Doncaster; LAD code E08000017 (confirm in downloaded boundary). You can choose another English LAD but do not expand to national analysis.
+
+For exact software actions and first working example, follow the [Practical implementation walkthrough](project/PRACTICAL_WALKTHROUGH.md). **First successful checkpoint:** One centroid is inside the selected LAD; one pedestrian-compatible entrance has a verified site ID; test distance is numeric metres (not degrees).
 
 **Tools:** QGIS (free) or Python/GeoPandas/Shapely; QGIS distance-to-nearest-hub tool or spatial nearest join.
 
