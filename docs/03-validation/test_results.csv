@@ -1,0 +1,6 @@
+test_id,test_name,procedure,expected,actual,status,evidence_path,remediation_retest
+"T1","CRS and geometry","Check all distance layers use EPSG:27700 and nonempty geometry.","Metre units; invalid geometries logged.","","NOT RUN","",""
+"T2","Edge and scope","Inspect five near-boundary points and search extent.","Outside entrances considered; capped results transparently flagged.","","NOT RUN","",""
+"T3","Distance check","Measure five nearest entrance distances independently in QGIS or equivalent.","Agreement within 1 m or documented numeric tolerance.","","NOT RUN","",""
+"T4","Threshold","Test illustrative distances 499,500,501 m and actual 400/500/800 counts.","First two flagged at 500; monotonic counts.","","NOT RUN","",""
+"T5","Rerun","Re-execute workflow from frozen inputs.","Identical eligible IDs, distances within tolerance and rank.","","NOT RUN","",""
