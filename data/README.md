@@ -1,6 +1,6 @@
 # Data acquisition — MTL-SOLO-GEO-061
 
-**Start with [Download and access guide](DOWNLOAD_GUIDE.md).** It contains direct/alternative source links and the data readiness gate.
+**Start with [Download and access guide](DOWNLOAD_GUIDE.md).** It contains direct/alternative source links and the data readiness gate. **New to geospatial data?** Follow the [beginner walkthrough](DOWNLOAD_GUIDE.md#beginner-walkthrough--get-the-exact-data-into-qgis) in order: required files, publisher download actions, extraction, QGIS import and checks.
 
 
 1. **[OS Open Greenspace](https://osdatahub.os.uk/downloads/open/OpenGreenspace)** — Select Open Greenspace; download GeoPackage or Shapefile ZIP for Great Britain or relevant tiles if offered; inspect site polygons and access point layers. Read product documentation https://www.ordnancesurvey.co.uk/products/os-open-greenspace.

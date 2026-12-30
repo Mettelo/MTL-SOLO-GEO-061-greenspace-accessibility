@@ -14,7 +14,7 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 
 ## 2. Start here: get the data
 
-**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check.
+**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check. For a first-time QGIS user, follow the [beginner walkthrough](data/DOWNLOAD_GUIDE.md#beginner-walkthrough--get-the-exact-data-into-qgis).
 
 - [OS Open Greenspace interactive vector download](https://osdatahub.os.uk/downloads/open/OpenGreenspace)
 - [OS OpenData API download list (JSON; select GeoPackage)](https://api.os.uk/downloads/v1/products/OpenGreenspace/downloads)
