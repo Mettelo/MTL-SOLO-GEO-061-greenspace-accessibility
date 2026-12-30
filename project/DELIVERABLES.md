@@ -1,5 +1,10 @@
 # Deliverables — MTL-SOLO-GEO-061
 
+## Mandatory data readiness gate (part of acquisition/discovery deliverable)
+
+Before analysis, include the actual file name(s), source URL/edition, access date, byte size/hash, field mapping, five-row/cell inspection and scope/filter counts in `data/metadata/SOURCE_MANIFEST.md`. Demonstrate the approved source was opened and the required fields exist. Follow [download and access guide](../data/DOWNLOAD_GUIDE.md). If blocked, log the URL, problem and attempted equivalent route and obtain reviewer approval before using a different dataset. No screenshot-only deliverable or fabricated result.
+
+
 - **D1 — Discovery and governance:** config/scope.md and data/metadata/SOURCE_MANIFEST.md
 - **D2 — Implementation:** analysis/greenspace_access.qgz + processing model/steps or analysis/greenspace_access.py
 - **D3 — Measured results:** outputs/accessibility_scorecard.csv, outputs/accessibility.gpkg, outputs/accessibility_map.png
